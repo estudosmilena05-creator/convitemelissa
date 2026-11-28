@@ -26,11 +26,12 @@
             position: fixed;
             inset: 0;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
         }
 
         .cena.ativa {
@@ -49,12 +50,23 @@
             z-index: 0;
         }
 
+        /* FOTOS PARA COMPUTADOR (PC) */
         #bg-envelope {
-            background-image: url('torre.jpg'), radial-gradient(circle, #3B235A 0%, #140B24 100%);
+            background-image: url('torre-pc.jpg');
         }
 
         #bg-convite {
-            background-image: url('fundo.jpg'), radial-gradient(ellipse at bottom, #3B235A 0%, #140B24 70%, #090512 100%);
+            background-image: url('fundo-pc.jpg');
+        }
+
+        /* TROCA AUTOMÁTICA PARA CELULAR (TELAS ATÉ 768PX) */
+        @media (max-width: 768px) {
+            #bg-envelope {
+                background-image: url('torre-celular.jpg');
+            }
+            #bg-convite {
+                background-image: url('fundo-celular.jpg');
+            }
         }
 
         .filtro-escuro {
@@ -65,7 +77,7 @@
             pointer-events: none;
         }
 
-        /* CENA 1: ENVELOPE */
+        /* CENA 1: ENVELOPE + TEXTO FORA DELE */
         #cena-envelope { z-index: 30; padding: 20px; }
 
         .envelope-classico {
@@ -104,6 +116,17 @@
 
         .envelope-classico.aberto .aba-triangular { transform: rotateX(180deg); }
 
+        @keyframes brilhoSelo {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                filter: drop-shadow(0 0 8px rgba(255, 207, 112, 0.75));
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.08);
+                filter: drop-shadow(0 0 18px rgba(255, 225, 140, 1));
+            }
+        }
+
         .botao-selo {
             position: absolute;
             top: 120px;
@@ -113,20 +136,39 @@
             border: none;
             cursor: pointer;
             z-index: 4;
-            transition: transform 0.3s ease, opacity 0.3s ease;
+            animation: brilhoSelo 2s infinite ease-in-out;
+            transition: opacity 0.3s ease;
         }
-
-        .botao-selo:hover { transform: translate(-50%, -50%) scale(1.1); }
 
         .imagem-selo {
             width: 76px;
             height: 76px;
             object-fit: contain;
             border-radius: 50%;
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
         }
 
-        .envelope-classico.aberto .botao-selo { opacity: 0; pointer-events: none; }
+        .envelope-classico.aberto .botao-selo { opacity: 0; pointer-events: none; animation: none; }
+
+        /* TEXTO FORA DO ENVELOPE */
+        .instrucao-abrir {
+            position: relative;
+            z-index: 2;
+            margin-top: 22px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #FFCF70;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            animation: pulsarTexto 2.2s infinite ease-in-out;
+            transition: opacity 0.4s ease;
+        }
+
+        @keyframes pulsarTexto {
+            0%, 100% { opacity: 0.65; }
+            50% { opacity: 1; }
+        }
 
         /* CENA 2: VÍDEO */
         #cena-video { background-color: #000; z-index: 20; }
@@ -162,8 +204,9 @@
             border-radius: 6px 6px 3px 3px;
             background: linear-gradient(180deg, rgba(255, 168, 52, 0.85) 0%, rgba(255, 214, 102, 0.95) 55%, #FFFDF0 90%);
             border-bottom: 2px solid #8C4A19;
-            box-shadow: 0 0 18px 4px rgba(255, 179, 64, 0.55);
+            box-shadow: 0 0 12px 2px rgba(255, 179, 64, 0.45);
             opacity: 0;
+            will-change: transform, opacity;
             animation: flutuarSuave linear infinite;
         }
 
@@ -176,17 +219,16 @@
         }
 
         .convite-arco {
-            background: linear-gradient(180deg, rgba(42, 25, 66, 0.82) 0%, rgba(18, 10, 32, 0.92) 100%);
+            background: linear-gradient(180deg, rgba(36, 20, 58, 0.93) 0%, rgba(16, 8, 28, 0.96) 100%);
             border: 2px solid #E5A93B;
             border-radius: 190px 190px 20px 20px;
             padding: 7px;
             width: 94vw;
             max-width: 375px;
             max-height: 94dvh;
-            box-shadow: 0 0 35px rgba(229, 169, 59, 0.25), 0 20px 50px rgba(0, 0, 0, 0.85);
+            box-shadow: 0 0 30px rgba(229, 169, 59, 0.25), 0 20px 50px rgba(0, 0, 0, 0.85);
             position: relative;
             z-index: 3;
-            backdrop-filter: blur(6px);
             display: flex;
             flex-direction: column;
         }
@@ -200,7 +242,7 @@
 
         .brasao-sol {
             margin-bottom: 4px;
-            filter: drop-shadow(0 0 12px rgba(255, 207, 112, 0.8));
+            filter: drop-shadow(0 0 10px rgba(255, 207, 112, 0.7));
             animation: pulsarSol 4s infinite ease-in-out;
         }
 
@@ -264,6 +306,8 @@
             padding: 24px 20px;
             max-width: 360px;
             width: 100%;
+            max-height: 88dvh;
+            overflow-y: auto;
             text-align: center;
             position: relative;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
@@ -290,6 +334,7 @@
 
         #form-rsvp { display: flex; flex-direction: column; gap: 10px; }
         #form-rsvp input, #form-rsvp select {
+            width: 100%;
             padding: 11px;
             border-radius: 8px;
             border: 1px solid rgba(229, 169, 59, 0.5);
@@ -297,6 +342,12 @@
             color: #FFF;
             font-family: 'Montserrat', sans-serif;
             font-size: 0.85rem;
+        }
+
+        #container-nomes {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         .btn-confirmar-envio {
@@ -311,13 +362,39 @@
             cursor: pointer;
             text-decoration: none;
             font-size: 0.85rem;
-            margin-top: 4px;
+            margin-top: 6px;
+        }
+
+        .btn-secundario-modal {
+            display: block;
+            width: 100%;
+            background: rgba(15, 9, 26, 0.85);
+            color: #FFCF70;
+            font-weight: 600;
+            border: 1px solid #E5A93B;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .caixa-pix {
+            background: rgba(15, 9, 26, 0.85);
+            border: 1px dashed #E5A93B;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: #FFF;
+            word-break: break-all;
         }
     </style>
 </head>
 <body>
 
-    <!-- CENA 1: TORRE NO FUNDO + ENVELOPE + SEU SELO -->
+    <!-- CENA 1: TORRE NO FUNDO + ENVELOPE + TEXTO FORA -->
     <section id="cena-envelope" class="cena ativa">
         <div id="bg-envelope" class="bg-tela"></div>
         <div class="filtro-escuro"></div>
@@ -329,13 +406,15 @@
                 <img src="selo.png" onerror="this.src='https://cdn-icons-png.flaticon.com/128/3196/3196031.png'" alt="Selo" class="imagem-selo">
             </button>
         </div>
+
+        <p id="texto-abrir" class="instrucao-abrir">✦ Toque no selo para abrir ✦</p>
     </section>
 
-    <!-- CENA 2: VÍDEO LOCAL (PROCURA LANTERNAS.WEBM OU LANTERNAS.MP4 NA PASTA) -->
+    <!-- CENA 2: VÍDEO LOCAL COM PRÉ-CARREGAMENTO -->
     <section id="cena-video" class="cena">
         <video id="video-local" class="video-tela" playsinline webkit-playsinline preload="auto">
-            <source src="lanternas.webm" type="video/webm">
             <source src="lanternas.mp4" type="video/mp4">
+            <source src="lanternas.webm" type="video/webm">
         </video>
         <button type="button" id="btn-som" class="btn-pular" style="left: 20px; right: auto; display: none;">🔊 Ligar Som</button>
         <button type="button" id="btn-pular" class="btn-pular">Abrir Convite ✦</button>
@@ -422,30 +501,31 @@
         </main>
     </section>
 
-    <!-- JANELA 1: CONFIRMAÇÃO (WHATSAPP) -->
+    <!-- JANELA 1: CONFIRMAÇÃO -->
     <div id="modal-rsvp" class="modal-overlay escondido">
         <div class="modal-box">
             <button type="button" id="btn-fechar-modal" class="fechar-modal">✕</button>
             <h3>Confirmar Presença</h3>
-            <p class="modal-desc">Preencha para enviar sua confirmação diretamente no WhatsApp:</p>
+            <p class="modal-desc">Selecione quantas pessoas vão e preencha o nome completo de todas:</p>
             
             <form id="form-rsvp">
-                <input type="text" id="nome-convidado" placeholder="Seu Nome Completo" required>
-                <select id="qtd-acompanhantes">
-                    <option value="Somente eu (1 pessoa)">Somente eu (1 pessoa)</option>
-                    <option value="Eu + 1 acompanhante (2 pessoas)">Eu + 1 acompanhante (2 pessoas)</option>
-                    <option value="Eu + 2 acompanhantes (3 pessoas)">Eu + 2 acompanhantes (3 pessoas)</option>
-                    <option value="Eu + 3 acompanhantes (4 pessoas)">Eu + 3 acompanhantes (4 pessoas)</option>
-                    <option value="Eu + 4 acompanhantes (5 pessoas)">Eu + 4 acompanhantes (5 pessoas)</option>
-                    <option value="Família completa (6 ou mais pessoas)">Família completa (6 ou mais pessoas)</option>
+                <select id="qtd-pessoas">
+                    <option value="1">Somente eu (1 pessoa)</option>
+                    <option value="2">Eu + 1 acompanhante (2 pessoas)</option>
+                    <option value="3">Eu + 2 acompanhantes (3 pessoas)</option>
+                    <option value="4">Eu + 3 acompanhantes (4 pessoas)</option>
+                    <option value="5">Eu + 4 acompanhantes (5 pessoas)</option>
+                    <option value="6">Eu + 5 acompanhantes (6 pessoas)</option>
                 </select>
-                <input type="text" id="nomes-acompanhantes" placeholder="Nomes dos acompanhantes (opcional)">
-                <button type="submit" class="btn-confirmar-envio">Enviar no WhatsApp</button>
+                
+                <div id="container-nomes"></div>
+
+                <button type="submit" class="btn-confirmar-envio">Confirmar no Grupo do WhatsApp</button>
             </form>
         </div>
     </div>
 
-    <!-- JANELA 2: MAPA DIRETO NA TELA -->
+    <!-- JANELA 2: MAPA -->
     <div id="modal-mapa" class="modal-overlay escondido">
         <div class="modal-box">
             <button type="button" id="btn-fechar-mapa" class="fechar-modal">✕</button>
@@ -472,9 +552,39 @@
         </div>
     </div>
 
+    <!-- JANELA 4: PRESENTES (LISTA OU PIX) -->
+    <div id="modal-presentes" class="modal-overlay escondido">
+        <div class="modal-box">
+            <button type="button" id="btn-fechar-presentes" class="fechar-modal">✕</button>
+            <h3>Presentes</h3>
+            <p class="modal-desc">Sua presença é o maior presente! Mas se desejar me presentear, escolha uma das opções abaixo:</p>
+            <a id="btn-ir-lista" href="#" target="_blank" class="btn-secundario-modal">Ver Lista de Presentes</a>
+            <button type="button" id="btn-abrir-pix" class="btn-confirmar-envio">Fazer um Pix</button>
+        </div>
+    </div>
+
+    <!-- JANELA 5: CHAVE PIX -->
+    <div id="modal-pix" class="modal-overlay escondido">
+        <div class="modal-box">
+            <button type="button" id="btn-fechar-pix" class="fechar-modal">✕</button>
+            <h3>Presente via Pix</h3>
+            <p class="modal-desc">Copie a chave Pix abaixo para transferir pelo aplicativo do seu banco:</p>
+            <div class="caixa-pix">
+                <strong style="color: #FFCF70; display: block; margin-bottom: 4px;">Chave Pix:</strong>
+                <span id="valor-chave-pix"></span>
+                <span id="nome-titular-pix" style="display: block; font-size: 0.75rem; color: #D8C8EC; margin-top: 4px;"></span>
+            </div>
+            <button type="button" id="btn-copiar-pix" class="btn-confirmar-envio">Copiar Chave Pix</button>
+            <p id="aviso-copiado" style="font-size: 0.75rem; color: #90EE90; margin-top: 8px; display: none;">✔ Chave Pix copiada!</p>
+            <button type="button" id="btn-voltar-presentes" class="btn-secundario-modal">Voltar</button>
+        </div>
+    </div>
+
     <script>
         const CONFIG = {
-            whatsapp: "5515988315377",
+            linkGrupoWhatsApp: "https://chat.whatsapp.com/SEU_LINK_DO_GRUPO_AQUI",
+            chavePix: "SUA_CHAVE_PIX_AQUI",
+            titularPix: "Melissa",
             enderecoMapa: "Paris Eventos — R. José do Carmo Sanches, Alto dos Morros, Votorantim - SP",
             mapaEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.2434988876034!2d-47.42402302388503!3d-23.52374296021304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cf6119dcc5248f%3A0xd8a723d77c8cb55e!2sParis%20Eventos!5e0!3m2!1spt-BR!2sbr!4v1795880714646!5m2!1spt-BR!2sbr",
             linkGpsExterno: "https://maps.app.goo.gl/Boho9WX1nUypxswM7",
@@ -486,6 +596,7 @@
         const cenaVideo = document.getElementById('cena-video');
         const cenaConvite = document.getElementById('cena-convite');
         const envelope = document.getElementById('envelope');
+        const textoAbrir = document.getElementById('texto-abrir');
         const videoLocal = document.getElementById('video-local');
         const btnSom = document.getElementById('btn-som');
 
@@ -502,6 +613,7 @@
 
         document.getElementById('btn-selo').addEventListener('click', () => {
             envelope.classList.add('aberto');
+            if (textoAbrir) textoAbrir.style.opacity = '0';
             
             videoLocal.muted = false;
             videoLocal.currentTime = 0;
@@ -524,7 +636,7 @@
 
         document.getElementById('btn-pular').addEventListener('click', irParaConvite);
 
-        // 2. MAPA E PRESENTES
+        // 2. MAPA
         document.getElementById('btn-local').addEventListener('click', () => {
             document.getElementById('iframe-mapa').src = CONFIG.mapaEmbedUrl;
             document.getElementById('texto-endereco-mapa').textContent = CONFIG.enderecoMapa;
@@ -536,48 +648,110 @@
             document.getElementById('modal-mapa').classList.add('escondido');
         });
 
+        // 3. PRESENTES E PIX
+        const modalPresentes = document.getElementById('modal-presentes');
+        const modalPix = document.getElementById('modal-pix');
+
         document.getElementById('btn-presentes').addEventListener('click', () => {
-            window.open(CONFIG.linkPresentes, '_blank');
+            document.getElementById('btn-ir-lista').href = CONFIG.linkPresentes;
+            modalPresentes.classList.remove('escondido');
         });
 
-        // 3. TRAJE COM O PASCAL
+        document.getElementById('btn-fechar-presentes').addEventListener('click', () => {
+            modalPresentes.classList.add('escondido');
+        });
+
+        document.getElementById('btn-abrir-pix').addEventListener('click', () => {
+            document.getElementById('valor-chave-pix').textContent = CONFIG.chavePix;
+            document.getElementById('nome-titular-pix').textContent = `Titular: ${CONFIG.titularPix}`;
+            modalPresentes.classList.add('escondido');
+            modalPix.classList.remove('escondido');
+        });
+
+        document.getElementById('btn-fechar-pix').addEventListener('click', () => {
+            modalPix.classList.add('escondido');
+        });
+
+        document.getElementById('btn-voltar-presentes').addEventListener('click', () => {
+            modalPix.classList.add('escondido');
+            modalPresentes.classList.remove('escondido');
+        });
+
+        document.getElementById('btn-copiar-pix').addEventListener('click', () => {
+            navigator.clipboard.writeText(CONFIG.chavePix).then(() => {
+                const aviso = document.getElementById('aviso-copiado');
+                aviso.style.display = 'block';
+                setTimeout(() => { aviso.style.display = 'none'; }, 3500);
+            });
+        });
+
+        // 4. TRAJE COM O PASCAL
         const modalTraje = document.getElementById('modal-traje');
         document.getElementById('btn-traje').addEventListener('click', () => modalTraje.classList.remove('escondido'));
         document.getElementById('btn-fechar-traje').addEventListener('click', () => modalTraje.classList.add('escondido'));
         document.getElementById('btn-ok-traje').addEventListener('click', () => modalTraje.classList.add('escondido'));
 
-        // 4. WHATSAPP
+        // 5. CONFIRMAÇÃO DE PRESENÇA (NOMES OBRIGATÓRIOS + GRUPO DO WHATSAPP)
         const modalRsvp = document.getElementById('modal-rsvp');
-        document.getElementById('btn-abrir-rsvp').addEventListener('click', () => modalRsvp.classList.remove('escondido'));
+        const selectQtd = document.getElementById('qtd-pessoas');
+        const containerNomes = document.getElementById('container-nomes');
+
+        function atualizarCamposNomes() {
+            const qtd = parseInt(selectQtd.value, 10);
+            containerNomes.innerHTML = '';
+
+            for (let i = 1; i <= qtd; i++) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = `nome-pessoa-${i}`;
+                input.placeholder = i === 1 ? 'Seu Nome Completo (Obrigatório)' : `Nome do Acompanhante ${i} (Obrigatório)`;
+                input.required = true;
+                containerNomes.appendChild(input);
+            }
+        }
+
+        selectQtd.addEventListener('change', atualizarCamposNomes);
+        atualizarCamposNomes();
+
+        document.getElementById('btn-abrir-rsvp').addEventListener('click', () => {
+            atualizarCamposNomes();
+            modalRsvp.classList.remove('escondido');
+        });
+
         document.getElementById('btn-fechar-modal').addEventListener('click', () => modalRsvp.classList.add('escondido'));
 
         document.getElementById('form-rsvp').addEventListener('submit', function(e) {
             e.preventDefault();
-            const nome = document.getElementById('nome-convidado').value.trim();
-            const qtd = document.getElementById('qtd-acompanhantes').value;
-            const extras = document.getElementById('nomes-acompanhantes').value.trim();
+            const qtd = parseInt(selectQtd.value, 10);
+            const listaNomes = [];
 
-            let msg = `Olá! ✨ Confirmo minha presença nos *15 Anos da Melissa*!\n\n*Nome:* ${nome}\n*Quantidade:* ${qtd}`;
-            if (extras) msg += `\n*Acompanhantes:* ${extras}`;
+            for (let i = 1; i <= qtd; i++) {
+                const valor = document.getElementById(`nome-pessoa-${i}`).value.trim();
+                if (!valor) {
+                    alert(`Por favor, preencha o nome completo da ${i}ª pessoa.`);
+                    document.getElementById(`nome-pessoa-${i}`).focus();
+                    return;
+                }
+                listaNomes.push(`${i}. ${valor}`);
+            }
 
-            const numeroLimpo = CONFIG.whatsapp.replace(/\D/g, '');
-            const urlWhats = `https://wa.me/${numeroLimpo}?text=${encodeURIComponent(msg)}`;
-            
-            const a = document.createElement('a');
-            a.href = urlWhats;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            const msg = `Olá! ✨ Confirmo presença nos *15 Anos da Melissa*!\n\n*Total de pessoas:* ${qtd}\n*Nomes:*\n${listaNomes.join('\n')}`;
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(msg).catch(() => {});
+            }
+
+            alert('Lista de nomes copiada! Vamos abrir o grupo do WhatsApp — basta colar e enviar lá dentro.');
+            window.open(CONFIG.linkGrupoWhatsApp, '_blank', 'noopener,noreferrer');
 
             modalRsvp.classList.add('escondido');
             this.reset();
+            atualizarCamposNomes();
         });
 
-        // 5. LANTERNAS FLUTUANTES
+        // 6. LANTERNAS FLUTUANTES
         const ceu = document.getElementById('ceu-lanternas');
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < 12; i++) {
             const l = document.createElement('div');
             l.className = 'lanterna-real';
             const p = Math.random();
